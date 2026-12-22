@@ -7,24 +7,15 @@
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
-    <div class="app-shell" id="app-shell">
-      <aside class="sidebar" id="sidebar" aria-label="Course navigation">
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Course navigation">
         <div class="sidebar-header">
           <div class="brand-row">
             <div class="brand-mark">AGY</div>
-            <div class="brand-text">
+            <div>
               <h1 class="brand-title">Antigravity Academy</h1>
               <p class="brand-sub">Zero to Shipped (Linux)</p>
             </div>
-            <button
-              id="collapse-sidebar"
-              class="btn btn-ghost btn-sm sidebar-close-btn"
-              type="button"
-              title="Hide sidebar"
-              aria-label="Hide course navigation sidebar"
-            >
-              « Hide
-            </button>
           </div>
 
           <div class="progress-card">
@@ -56,16 +47,6 @@
       <div class="main-column">
         <header class="telemetry-bar">
           <div class="telemetry-group" id="workspace-telemetry">
-            <button
-              id="toggle-sidebar"
-              class="btn btn-ghost btn-sm"
-              type="button"
-              aria-controls="sidebar"
-              aria-expanded="true"
-              title="Toggle course sidebar"
-            >
-              ☰ Hide Menu
-            </button>
             <span class="chip chip-muted" id="chip-git">Git: checking...</span>
             <a
               id="chip-app"

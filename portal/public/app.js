@@ -523,25 +523,6 @@ function renderAll() {
 }
 
 function initControls() {
-  // Sidebar collapse persistence
-  const shellEl = document.getElementById('app-shell');
-  const toggleSidebarBtn = document.getElementById('toggle-sidebar');
-  const collapseSidebarBtn = document.getElementById('collapse-sidebar');
-
-  const applySidebarState = (collapsed) => {
-    shellEl.classList.toggle('sidebar-collapsed', collapsed);
-    toggleSidebarBtn.textContent = collapsed ? '☰ Show Menu' : '☰ Hide Menu';
-    toggleSidebarBtn.setAttribute('aria-expanded', String(!collapsed));
-    localStorage.setItem('agy-academy-sidebar-collapsed', collapsed ? '1' : '0');
-  };
-
-  applySidebarState(localStorage.getItem('agy-academy-sidebar-collapsed') === '1');
-
-  toggleSidebarBtn.addEventListener('click', () => {
-    applySidebarState(!shellEl.classList.contains('sidebar-collapsed'));
-  });
-  collapseSidebarBtn.addEventListener('click', () => applySidebarState(true));
-
   // Theme persistence
   const savedTheme = localStorage.getItem('agy-academy-theme') || 'light';
   document.documentElement.setAttribute('data-theme', savedTheme);

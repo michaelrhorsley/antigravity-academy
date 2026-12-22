@@ -16,17 +16,86 @@ const {
 const { verifyModule, DEFAULT_WORKSPACE_DIR } = require('../portal/lib/validators');
 const { createPortalServer } = require('../portal/server');
 
-function copyDirSync(src, dest) {
+const LEARNER_ARTIFACTS = new Set([
+  '.git',
+  '.agents',
+  'mcp',
+  '.env',
+  'db.json',
+  'GEMINI.md',
+  'AGENTS.md',
+  'gemini.js',
+]);
+
+function copyDirSync(src, dest, exclude = new Set()) {
   fs.mkdirSync(dest, { recursive: true });
   for (const entry of fs.readdirSync(src, { withFileTypes: true })) {
+    if (exclude.has(entry.name)) continue;
     const srcPath = path.join(src, entry.name);
     const destPath = path.join(dest, entry.name);
     if (entry.isDirectory()) {
-      copyDirSync(srcPath, destPath);
+      copyDirSync(srcPath, destPath, exclude);
     } else {
       fs.copyFileSync(srcPath, destPath);
     }
   }
+}
+
+const STARTER_HEALTH_TEST = `'use strict';
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { createServer } = require('../src/server');
+test('GET /api/health returns LifeSync health status', async () => {
+  const server = createServer();
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  try {
+    const res = await fetch('http://127.0.0.1:' + server.address().port + '/api/health');
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.ok, true);
+    assert.equal(body.app, 'LifeSync');
+  } finally {
+    server.close();
+  }
+});
+`;
+
+/**
+ * Builds an isolated clean starter workspace fixture so tests always stay
+ * independent of a learner's live progress inside workspace/.
+ */
+function buildStarterWorkspaceFixture() {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'agy-starter-fixture-'));
+  copyDirSync(DEFAULT_WORKSPACE_DIR, dir, LEARNER_ARTIFACTS);
+  fs.writeFileSync(
+    path.join(dir, 'src', 'server.js'),
+    `'use strict';
+const http = require('node:http');
+const { loadEnv } = require('./env');
+const { ensureDb } = require('./store');
+loadEnv();
+function createServer() {
+  ensureDb();
+  return http.createServer((req, res) => {
+    const url = new URL(req.url, 'http://localhost');
+    if (req.method === 'GET' && url.pathname === '/api/health') {
+      const body = JSON.stringify({ ok: true, app: 'LifeSync', aiMode: 'local' });
+      res.writeHead(200, { 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(body) });
+      return res.end(body);
+    }
+    res.writeHead(404, { 'Content-Type': 'application/json' });
+    res.end(JSON.stringify({ error: 'Not implemented' }));
+  });
+}
+if (require.main === module) {
+  createServer().listen(Number(process.env.PORT) || 3000, '127.0.0.1');
+}
+module.exports = { createServer };
+`,
+    'utf8'
+  );
+  fs.writeFileSync(path.join(dir, 'test', 'app.test.js'), STARTER_HEALTH_TEST, 'utf8');
+  return dir;
 }
 
 /**
@@ -35,7 +104,8 @@ function copyDirSync(src, dest) {
  */
 function buildCompletedWorkspaceFixture() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'agy-completed-fixture-'));
-  copyDirSync(DEFAULT_WORKSPACE_DIR, dir);
+  copyDirSync(DEFAULT_WORKSPACE_DIR, dir, LEARNER_ARTIFACTS);
+  fs.writeFileSync(path.join(dir, 'test', 'app.test.js'), STARTER_HEALTH_TEST, 'utf8');
 
   const git = (args) =>
     execFileSync('git', args, {
@@ -603,13 +673,18 @@ test('Course Portal HTTP server serves UI, curriculum, progress, quiz grading, a
 });
 
 test('Starter workspace passes Module 1 checks and accurately flags Modules 2–8 as incomplete', async () => {
-  const m1 = await verifyModule('mod-1', DEFAULT_WORKSPACE_DIR);
-  assert.equal(m1.passed, true, `Module 1 should pass on starter workspace: ${JSON.stringify(m1.checks)}`);
+  const starterDir = buildStarterWorkspaceFixture();
+  try {
+    const m1 = await verifyModule('mod-1', starterDir);
+    assert.equal(m1.passed, true, `Module 1 should pass on starter workspace: ${JSON.stringify(m1.checks)}`);
 
-  for (const id of ['mod-2', 'mod-3', 'mod-4', 'mod-5', 'mod-6', 'mod-7', 'mod-8']) {
-    const res = await verifyModule(id, DEFAULT_WORKSPACE_DIR);
-    assert.equal(res.passed, false, `${id} should fail on unmodified starter workspace`);
-    assert.ok(res.checks.some((c) => !c.passed), `${id} should report failing checks`);
+    for (const id of ['mod-2', 'mod-3', 'mod-4', 'mod-5', 'mod-6', 'mod-7', 'mod-8']) {
+      const res = await verifyModule(id, starterDir);
+      assert.equal(res.passed, false, `${id} should fail on unmodified starter workspace`);
+      assert.ok(res.checks.some((c) => !c.passed), `${id} should report failing checks`);
+    }
+  } finally {
+    fs.rmSync(starterDir, { recursive: true, force: true });
   }
 });
 

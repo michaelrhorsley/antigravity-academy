@@ -303,19 +303,19 @@ const MODULES = [
         id: 'm3-s2',
         title: 'Run /grill-me to clarify LifeSync\'s data & UI edge cases',
         instructions:
-          'Start agy in workspace/ and trigger /grill-me to align on how Fixed Commitments, Flexible Tasks/Goals, and Preferences should behave.',
+          'Start agy in workspace/ and trigger /grill-me to align on how Fixed Commitments, Flexible Tasks/Goals, and Preferences should behave. Answer agy\'s questions one by one. When agy summarizes your choices and asks "Reply to confirm and I\'ll build it", do NOT just reply "yes" (or it will skip straight to coding) — instead, move to Step 3 and reply with the /plan prompt!',
         prompt:
-          '/grill-me I want to build the Life Items & Preferences feature for LifeSync in @src/server.js, @src/store.js, and @public/. Users should manage fixed commitments (day, startTime, endTime), flexible goals (durationMinutes, sessionsPerWeek, preferredPeriod), and wake/sleep preferences persisted to data/db.json.',
+          '/grill-me I want to build the Life Items & Preferences feature for LifeSync in @src/server.js, @src/store.js, and @public/. Users should manage fixed commitments (day, startTime, endTime), flexible goals (durationMinutes, sessionsPerWeek, preferredPeriod), and wake/sleep preferences persisted to data/db.json. Stop once we align on requirements — do not write code yet, because I will run /plan next.',
         whyThisPrompt:
-          '/grill-me flips the conversation so Antigravity interviews you about validation, IDs, and UX before writing code.',
+          '/grill-me flips the conversation so Antigravity interviews you about validation, IDs, and UX before writing code, and telling it not to build yet makes the handoff into /plan clean.',
       },
       {
         id: 'm3-s3',
         title: 'Use /plan to design and implement /api/items, /api/preferences & UI',
         instructions:
-          'Now run /plan with the exact API contract so automated tests and our Course Portal verifier both pass cleanly. Review the plan before approving execution!',
+          'In the same agy session, reply directly with the /plan prompt below (this keeps all of your /grill-me decisions in context while asking agy to write a step-by-step plan first). Review the plan before replying to approve execution!',
         prompt:
-          '/plan Implement Life Items and Preferences in @src/server.js, @public/index.html, @public/app.js, @public/styles.css, and @test/app.test.js using zero external dependencies:\n1. GET /api/items -> returns { items: [...] }\n2. POST /api/items -> creates a fixed or flexible item with a generated id, saves via store.js, returns 201 with { item }\n3. PATCH /api/items/:id -> updates fields and returns 200 with { item } (404 if missing)\n4. DELETE /api/items/:id -> deletes item and returns 200 with { deleted: true } (404 if missing)\n5. GET /api/preferences and PUT /api/preferences -> reads/updates { wakeTime, sleepTime, focusNotes } and returns { preferences }\n6. Update the UI in public/ so users can view, add, and delete both fixed commitments and flexible goals, and save their wake/sleep preferences.\n7. Add node:test unit tests covering CRUD + preferences and verify with `npm test`.',
+          '/plan Using the requirements we just agreed on, implement Life Items and Preferences in @src/server.js, @public/index.html, @public/app.js, @public/styles.css, and @test/app.test.js using zero external dependencies:\n1. GET /api/items -> returns { items: [...] }\n2. POST /api/items -> creates a fixed or flexible item with a generated id, saves via store.js, returns 201 with { item }\n3. PATCH /api/items/:id -> updates fields and returns 200 with { item } (404 if missing)\n4. DELETE /api/items/:id -> deletes item and returns 200 with { deleted: true } (404 if missing)\n5. GET /api/preferences and PUT /api/preferences -> reads/updates { wakeTime, sleepTime, focusNotes } and returns { preferences }\n6. Update the UI in public/ so users can view, add, and delete both fixed commitments and flexible goals, and save their wake/sleep preferences.\n7. Add node:test unit tests covering CRUD + preferences and verify with `npm test`.',
         whyThisPrompt:
           'Giving concrete API contracts and explicitly asking the agent to run `npm test` gives Antigravity a crystal-clear verification loop.',
       },

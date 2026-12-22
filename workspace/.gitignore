@@ -1,0 +1,11 @@
+# Secrets & local environment variables (NEVER commit .env!)
+.env
+
+# Runtime database generated from data/sample-data.json
+data/db.json
+
+# Logs and editor swap files
+*.log
+*.swp
+*~
+.DS_Store

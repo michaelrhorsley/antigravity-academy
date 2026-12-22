@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LifeSync — AI Time Management Planner</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo">LS</span>
+        <div>
+          <h1>LifeSync</h1>
+          <p class="subtitle">AI Time Management &amp; Weekly Schedule Planner</p>
+        </div>
+      </div>
+      <div class="status-pills">
+        <span id="server-status" class="pill pill-pending">Checking server...</span>
+        <span id="ai-mode" class="pill pill-muted">AI: —</span>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="card hero">
+        <h2>Welcome to Your LifeSync Starter App</h2>
+        <p>
+          Right now this is a clean starter shell. Over the course of
+          <strong>Antigravity Academy</strong>, you'll use <code>agy</code> to
+          turn this into a complete Gemini-powered weekly scheduler.
+        </p>
+      </section>
+
+      <div class="grid">
+        <section class="card" id="items-section">
+          <h3>1. Life Items &amp; Preferences</h3>
+          <p class="placeholder">
+            Coming in <strong>Module 3</strong>: Add fixed commitments (work,
+            classes, appointments), flexible tasks &amp; goals, and your wake/sleep
+            preferences.
+          </p>
+        </section>
+
+        <section class="card" id="schedule-section">
+          <h3>2. AI Weekly Schedule</h3>
+          <p class="placeholder">
+            Coming in <strong>Module 4</strong>: Generate a conflict-free weekly
+            time-block calendar powered by Gemini (with an automatic local
+            fallback).
+          </p>
+        </section>
+
+        <section class="card" id="adjust-section">
+          <h3>3. Natural-Language Re-Plan &amp; Summary</h3>
+          <p class="placeholder">
+            Coming in <strong>Module 5</strong>: Ask LifeSync to reshuffle your
+            week in plain English and inspect hours spent per life category.
+          </p>
+        </section>
+      </div>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

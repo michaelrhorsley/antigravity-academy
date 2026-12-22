@@ -1,0 +1,10 @@
+{
+  "name": "lifesync",
+  "version": "0.1.0",
+  "description": "LifeSync — Personal AI Time Management & Schedule Planner (Antigravity Academy Capstone)",
+  "private": true,
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test test/*.test.js"
+  }
+}

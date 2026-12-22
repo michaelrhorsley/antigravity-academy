@@ -1,0 +1,105 @@
+{
+  "preferences": {
+    "wakeTime": "07:00",
+    "sleepTime": "23:00",
+    "focusNotes": "I do my best focused thinking in the morning and prefer exercise or errands in the late afternoon or evening."
+  },
+  "items": [
+    {
+      "id": "item-work-mon",
+      "title": "Work Shift",
+      "kind": "fixed",
+      "category": "work",
+      "day": "Mon",
+      "startTime": "09:00",
+      "endTime": "17:00",
+      "priority": "high"
+    },
+    {
+      "id": "item-work-tue",
+      "title": "Work Shift",
+      "kind": "fixed",
+      "category": "work",
+      "day": "Tue",
+      "startTime": "09:00",
+      "endTime": "17:00",
+      "priority": "high"
+    },
+    {
+      "id": "item-work-wed",
+      "title": "Work Shift",
+      "kind": "fixed",
+      "category": "work",
+      "day": "Wed",
+      "startTime": "09:00",
+      "endTime": "17:00",
+      "priority": "high"
+    },
+    {
+      "id": "item-work-thu",
+      "title": "Work Shift",
+      "kind": "fixed",
+      "category": "work",
+      "day": "Thu",
+      "startTime": "09:00",
+      "endTime": "17:00",
+      "priority": "high"
+    },
+    {
+      "id": "item-work-fri",
+      "title": "Work Shift",
+      "kind": "fixed",
+      "category": "work",
+      "day": "Fri",
+      "startTime": "09:00",
+      "endTime": "17:00",
+      "priority": "high"
+    },
+    {
+      "id": "item-family-dinner",
+      "title": "Family Dinner",
+      "kind": "fixed",
+      "category": "personal",
+      "day": "Sun",
+      "startTime": "18:00",
+      "endTime": "20:00",
+      "priority": "high"
+    },
+    {
+      "id": "item-gym",
+      "title": "Gym Workout",
+      "kind": "flexible",
+      "category": "health",
+      "durationMinutes": 60,
+      "sessionsPerWeek": 3,
+      "preferredPeriod": "evening",
+      "priority": "medium"
+    },
+    {
+      "id": "item-study-agy",
+      "title": "Practice Coding with Antigravity",
+      "kind": "flexible",
+      "category": "learning",
+      "durationMinutes": 90,
+      "sessionsPerWeek": 2,
+      "preferredPeriod": "morning",
+      "priority": "high"
+    },
+    {
+      "id": "item-groceries",
+      "title": "Grocery Shopping & Meal Prep",
+      "kind": "flexible",
+      "category": "errands",
+      "durationMinutes": 90,
+      "sessionsPerWeek": 1,
+      "preferredPeriod": "afternoon",
+      "priority": "medium"
+    }
+  ],
+  "schedule": {
+    "generatedAt": null,
+    "provider": "local",
+    "summary": "",
+    "blocks": []
+  }
+}

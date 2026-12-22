@@ -1,0 +1,6 @@
+.portal-progress.json
+.env
+workspace/.env
+workspace/data/db.json
+*.log
+.DS_Store

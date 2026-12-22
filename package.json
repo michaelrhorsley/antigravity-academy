@@ -1,0 +1,15 @@
+{
+  "name": "antigravity-academy",
+  "version": "1.0.0",
+  "description": "An 8-hour hands-on Linux training application teaching beginners Antigravity CLI (agy), Git basics, Rules, Skills, MCP connectors, Lifecycle Hooks, and Plugins while building LifeSync, an AI time management planner.",
+  "private": true,
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "node portal/server.js",
+    "test": "node --test test/*.test.js",
+    "workspace:start": "node workspace/src/server.js",
+    "workspace:test": "node --test workspace/test/*.test.js"
+  }
+}

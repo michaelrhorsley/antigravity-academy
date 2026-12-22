@@ -311,9 +311,9 @@ const MODULES = [
       },
       {
         id: 'm3-s3',
-        title: 'Use /plan to design and implement /api/items, /api/preferences & UI',
+        title: 'Use /plan to design, approve, and build /api/items, /api/preferences & UI',
         instructions:
-          'In the same agy session, reply directly with the /plan prompt below (this keeps all of your /grill-me decisions in context while asking agy to write a step-by-step plan first). Review the plan before replying to approve execution!',
+          'In the same agy session, reply directly with the /plan prompt below (this keeps all of your /grill-me decisions in context while asking agy to write a step-by-step plan first). Important: /plan does NOT write any code until you approve it — review the plan (or run /artifact to read it), reply "approve", and wait for agy to finish building and passing `npm test` before moving to Step 4!',
         prompt:
           '/plan Using the requirements we just agreed on, implement Life Items and Preferences in @src/server.js, @public/index.html, @public/app.js, @public/styles.css, and @test/app.test.js using zero external dependencies:\n1. GET /api/items -> returns { items: [...] }\n2. POST /api/items -> creates a fixed or flexible item with a generated id, saves via store.js, returns 201 with { item }\n3. PATCH /api/items/:id -> updates fields and returns 200 with { item } (404 if missing)\n4. DELETE /api/items/:id -> deletes item and returns 200 with { deleted: true } (404 if missing)\n5. GET /api/preferences and PUT /api/preferences -> reads/updates { wakeTime, sleepTime, focusNotes } and returns { preferences }\n6. Update the UI in public/ so users can view, add, and delete both fixed commitments and flexible goals, and save their wake/sleep preferences.\n7. Add node:test unit tests covering CRUD + preferences and verify with `npm test`.',
         whyThisPrompt:
@@ -321,9 +321,9 @@ const MODULES = [
       },
       {
         id: 'm3-s4',
-        title: 'Try your upgraded LifeSync app in the browser and merge to main',
+        title: 'Restart LifeSync, try your upgraded app in the browser, and merge to main',
         instructions:
-          'Run `npm start`, open http://localhost:3000, add a real item from your life, refresh the page to prove persistence, then commit and merge to main.',
+          'Once agy finishes building the approved plan, restart LifeSync so Node loads the updated `src/server.js`: if `npm start` is already running in another terminal tab, switch to that tab, press Ctrl+C to stop it, and run `npm start` again (if it was stopped, just run `npm start`). Open http://localhost:3000, add a real item from your life, refresh to prove persistence, then run the command below to test, commit, and merge to main.',
         command:
           'npm test && git add . && git commit -m "feat: add life items CRUD and preferences" && git switch main && git merge feat/life-items',
       },
@@ -438,7 +438,7 @@ const MODULES = [
         id: 'm4-s3',
         title: 'Build the Gemini Scheduler Backend + Weekly Time-Block UI',
         instructions:
-          'Notice how you no longer have to repeat your zero-dependency or testing rules — GEMINI.md handles it! Ask agy to build `src/gemini.js`, `src/scheduler.js` (or combine cleanly), the schedule endpoints, and the weekly calendar view.',
+          'Notice how you no longer have to repeat your zero-dependency or testing rules — GEMINI.md handles it! Run the /plan prompt below, review the plan agy creates, reply "approve", and wait for agy to finish building and passing `npm test`.',
         prompt:
           '/plan Build the LifeSync AI Schedule Generator following our project rules in @GEMINI.md:\n1. Create @src/gemini.js that reads GEMINI_API_KEY and GEMINI_MODEL (default "gemini-2.5-flash") from process.env. When GEMINI_API_KEY is set and LIFESYNC_FORCE_LOCAL !== "1", call the Gemini REST API generateContent endpoint using native fetch with responseMimeType "application/json" to build a conflict-free weekly schedule respecting fixed commitments, flexible task durations/sessionsPerWeek/preferredPeriod, and wakeTime/sleepTime.\n2. Include a clean deterministic local scheduler fallback (used when no API key is set, LIFESYNC_FORCE_LOCAL=1, or if the Gemini call fails) that places all fixed commitments first and schedules every flexible item into conflict-free time blocks within wakeTime..sleepTime across Mon-Sun.\n3. Add GET /api/schedule and POST /api/schedule/generate in @src/server.js, persisting `{ generatedAt, provider: "gemini"|"local", summary, blocks: [{ id, title, day, startTime, endTime, category, kind, reason }] }` to store.js.\n4. Update @public/ to add a "Generate Schedule" button, weekly/daily time-block view (Mon-Sun), AI reasoning summary banner, and clear indicator showing whether Gemini API or Local Fallback generated the schedule.\n5. Add unit tests verifying schedule generation, zero time overlaps on the same day, and persistence.',
         whyThisPrompt:
@@ -448,7 +448,7 @@ const MODULES = [
         id: 'm4-s4',
         title: '(Optional) Test live Gemini API with a free Google AI Studio key',
         instructions:
-          'Want to see live Gemini scheduling right now? Copy `.env.example` to `.env`, paste a free key from aistudio.google.com into `GEMINI_API_KEY=...`, restart `npm start`, and click Generate Schedule! (Skipping this is totally fine — local fallback works everywhere.)',
+          'Want to see live Gemini scheduling right now? Copy `.env.example` to `.env`, paste a free key from aistudio.google.com into `GEMINI_API_KEY=...`, restart LifeSync (Ctrl+C in your `npm start` tab, then `npm start`), and click Generate Schedule! (Skipping this is totally fine — local fallback works everywhere; still restart `npm start` to load the new scheduler code.)',
         command: 'cp -n .env.example .env && git status',
       },
       {
@@ -692,7 +692,7 @@ const MODULES = [
         id: 'm6-s2',
         title: 'Build the zero-dependency Stdio MCP server (`mcp/lifesync-mcp.js`)',
         instructions:
-          'Ask agy to build `workspace/mcp/lifesync-mcp.js` speaking newline-delimited JSON-RPC 2.0 over stdin/stdout and reusing `src/store.js` and `src/gemini.js`.',
+          'Ask agy to plan and build `workspace/mcp/lifesync-mcp.js` speaking newline-delimited JSON-RPC 2.0 over stdin/stdout and reusing `src/store.js` and `src/gemini.js`. Remember to review the plan and reply "approve" so agy writes the code!',
         prompt:
           '/plan Build a zero-dependency local Stdio MCP server at @mcp/lifesync-mcp.js (starting with `#!/usr/bin/env node` and chmod +x) that communicates via newline-delimited JSON-RPC 2.0 on stdin/stdout (never write non-JSON to stdout; use console.error for diagnostics).\nImplement:\n1. `initialize` -> returns protocolVersion "2024-11-05", serverInfo `{ name: "lifesync-mcp", version: "1.0.0" }`, and capabilities `{ tools: {} }`.\n2. `notifications/initialized` -> accept silently without sending an error.\n3. `tools/list` -> returns 3 tools with valid JSON Schema `inputSchema`:\n   - `get_schedule_overview`: returns current items count, preferences, and scheduled blocks.\n   - `add_life_item`: adds a fixed or flexible life item to LifeSync via @src/store.js and returns the created item.\n   - `generate_schedule`: runs LifeSync\'s scheduler from @src/gemini.js, saves the resulting schedule to @src/store.js, and returns the schedule summary and block count.\n4. `tools/call` -> executes the requested tool and returns `{ content: [{ type: "text", text: JSON.stringify(...) }] }`.\n5. Add an automated test in @test/app.test.js that spawns `mcp/lifesync-mcp.js` with a temp LIFESYNC_DB_PATH and LIFESYNC_FORCE_LOCAL=1 and tests initialize, tools/list, and tools/call.',
         whyThisPrompt:
@@ -943,7 +943,7 @@ const MODULES = [
         id: 'm8-s2',
         title: 'Build the `lifesync-kit` Antigravity Plugin',
         instructions:
-          'Ask agy to assemble `.agents/plugins/lifesync-kit/` bundling your plugin manifest, `rules/AGENTS.md`, `skills/lifesync-feature/SKILL.md`, `hooks.json` (at the plugin root!), `scripts/guard-secrets.js`, and `mcp_config.json`.',
+          'Ask agy to plan and assemble `.agents/plugins/lifesync-kit/` bundling your plugin manifest, `rules/AGENTS.md`, `skills/lifesync-feature/SKILL.md`, `hooks.json` (at the plugin root!), `scripts/guard-secrets.js`, and `mcp_config.json`. Review the plan and reply "approve" to build it.',
         prompt:
           '/plan Package our LifeSync customizations into a native Antigravity Plugin at @.agents/plugins/lifesync-kit/:\n1. `plugin.json` with `{"name": "lifesync-kit", "author": "Antigravity Academy Learner"}`.\n2. `rules/AGENTS.md` containing our consolidated LifeSync rules from @GEMINI.md.\n3. `skills/lifesync-feature/SKILL.md` (and its `scripts/verify-app.sh`) copied cleanly into the plugin.\n4. `hooks.json` placed directly at `.agents/plugins/lifesync-kit/hooks.json` pointing to `node ./scripts/guard-secrets.js` (with `scripts/guard-secrets.js` inside the plugin folder).\n5. `mcp_config.json` registering the `lifesync` stdio MCP server pointing to `node` with `args: ["../../../mcp/lifesync-mcp.js"]` (or an absolute path / wrapper script inside the plugin).\n6. Run `agy plugin validate .agents/plugins/lifesync-kit` and fix any errors or warnings.',
         whyThisPrompt:
@@ -953,7 +953,7 @@ const MODULES = [
         id: 'm8-s3',
         title: 'Run `agy plugin validate` and final LifeSync QA',
         instructions:
-          'Run `agy plugin validate` and `npm test`, then launch `npm start` one final time and experience your completed LifeSync web app in the browser!',
+          'Run `agy plugin validate` and `npm test`, then restart LifeSync (Ctrl+C in your `npm start` tab if running, then `npm start`) one final time and experience your completed LifeSync web app in the browser!',
         command: 'agy plugin validate .agents/plugins/lifesync-kit && npm test',
       },
       {
